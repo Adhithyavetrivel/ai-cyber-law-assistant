@@ -16,8 +16,5 @@ An AI-powered assistant to help users understand Indian cyber laws.
 - Python (Flask)
 - HTML, CSS, JavaScript
 
-## 📸 Screenshots
-(Add your UI images here)
-
 ## 🔐 Note
 .env file is excluded for security.
