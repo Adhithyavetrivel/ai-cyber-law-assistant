@@ -139,6 +139,7 @@
     .badge-checklist { background:#312e81; color:#a78bfa; }
     .badge-search    { background:#1e3a5f; color:#60a5fa; }
     .badge-recommend { background:#3b1a5f; color:#c084fc; }
+    .badge-summary   { background:#3f3f46; color:#fbbf24; }
 
     /* TYPING */
     .typing {
@@ -402,6 +403,7 @@
 <div class="quick-bar">
   <button class="quick-btn" onclick="quickAsk('What is the IT Act 2000?')">📘 IT Act</button>
   <button class="quick-btn" onclick="quickAsk('Draft a cybercrime FIR complaint for hacking')">📝 Draft FIR</button>
+  <button class="quick-btn" onclick="startCaseSummary()">📋 Case Summary</button>
   <button class="quick-btn" onclick="quickAsk('What is the risk of sharing passwords online?')">⚠️ Risk Meter</button>
   <button class="quick-btn" onclick="quickAsk('Quiz me on Indian cyber laws')">🧠 Quiz Me</button>
   <button class="quick-btn" onclick="quickAsk('Give me an evidence preservation checklist for cyberbullying')">🔍 Evidence</button>
@@ -416,6 +418,7 @@
     <div class="welcome-features">
       <div class="welcome-feature"><div class="icon">💬</div>Q&A on IT Act & IPC</div>
       <div class="welcome-feature"><div class="icon">📝</div>FIR Draft Generator</div>
+      <div class="welcome-feature"><div class="icon">📋</div>Case Summary Generator</div>
       <div class="welcome-feature"><div class="icon">⚠️</div>Risk Assessment</div>
       <div class="welcome-feature"><div class="icon">🧠</div>Quiz Mode</div>
       <div class="welcome-feature"><div class="icon">🔍</div>Evidence Checklist</div>
@@ -428,7 +431,7 @@
   <input
     type="text"
     id="user-input"
-    placeholder="Ask about cyber laws, FIR drafts, risk assessment..."
+    placeholder="Ask about cyber laws, FIR drafts, case summaries, risk assessment..."
     onkeydown="if(event.key==='Enter') sendMessage()"
   />
   <button id="send-btn" onclick="sendMessage()">Send ➤</button>
@@ -442,12 +445,14 @@
   const badgeMap = {
     qa:'badge-qa', fir:'badge-fir', risk:'badge-risk',
     quiz:'badge-quiz', checklist:'badge-checklist',
-    search:'badge-search', recommend:'badge-recommend'
+    search:'badge-search', recommend:'badge-recommend',
+    summary:'badge-summary'
   };
   const labelMap = {
     qa:'💬 Q&A', fir:'📝 FIR Draft', risk:'⚠️ Risk Meter',
     quiz:'🧠 Quiz', checklist:'🔍 Evidence Checklist',
-    search:'🔎 Case Search', recommend:'📚 Resources'
+    search:'🔎 Case Search', recommend:'📚 Resources',
+    summary:'📋 Case Summary'
   };
 
   function appendMessage(role, text, intent=null) {
@@ -793,6 +798,12 @@
       sendBtn.disabled = false;
       input.focus();
     }
+  }
+
+  function startCaseSummary() {
+    input.value = 'Summarize this case: ';
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
   }
 
   function quickAsk(text) {
